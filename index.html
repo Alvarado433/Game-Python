@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Jornada da Serpente</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="./Assets/css/Global.css" />
+    <link rel="stylesheet" href="./Assets/css/game.css" />
+    <link rel="stylesheet" href="./Assets/css/main.css" />
+    <link rel="stylesheet" href="./Assets/css/modal.css" />
+    <link rel="stylesheet" href="./Assets/css/responsividade.css" />
+
+    <!-- ✅ Toastify -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+  </head>
+
+  <body>
+    <header id="header-topo">
+      <div class="header-container">
+        <div class="header-logotipo">
+          <i class="fa-brands fa-python"></i>
+          <div class="textos-header">
+            <h1 class="font-yellow">A Jornada da Serpente</h1>
+            <p>Lógica de Programação</p>
+          </div>
+        </div>
+
+        <div class="lado-direito">
+          <div class="status-jogo">
+            <div class="vidas">
+              <i class="fa-solid fa-heart"></i>
+              <i class="fa-solid fa-heart"></i>
+              <i class="fa-solid fa-heart"></i>
+            </div>
+
+            <div class="pontos">
+              <i class="fa-solid fa-star"></i>
+              <span>120</span>
+            </div>
+          </div>
+
+          <div class="progresso-grupo">
+            <div class="progresso-container">
+              <div class="barra-fundo">
+                <div class="barra-progresso"></div>
+              </div>
+            </div>
+            <span class="texto-progresso">0%</span>
+          </div>
+
+          <div class="botao-reset">
+            <button type="button"><i class="fa-solid fa-skull"></i> Reset</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="game-container">
+        <div class="area-jogo">
+          <div class="mapa-cursos">
+            <svg
+              class="snake-map"
+              viewBox="0 0 1000 600"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path id="snake-path"></path>
+            </svg>
+
+            <div class="inicio-game"></div>
+            <div class="cursos-game"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ✅ MODAL (MISSÃO) -->
+    <div id="quest-modal" aria-hidden="true">
+      <div class="quest-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="quest-header">
+          <h2 id="modal-title" class="quest-title">Nome da Missão</h2>
+
+          <button class="quest-close" id="modal-x" aria-label="Fechar" type="button">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="quest-body">
+          <div class="quest-objective">
+            <div class="quest-iconbox">
+              <i id="modal-icon" class="fa-solid fa-scroll"></i>
+            </div>
+
+            <div>
+              <h3 class="quest-section-title">Objetivo:</h3>
+              <p id="modal-desc" class="quest-desc">Descrição da missão...</p>
+            </div>
+          </div>
+
+          <p class="quest-label">Pergaminho de Sabedoria (Código)</p>
+          <pre class="code-block"><code id="modal-code">print("Hello World")</code></pre>
+
+          <div class="quest-challenge">
+            <h4><i class="fa-solid fa-lightbulb"></i> Desafio Prático</h4>
+            <p id="modal-challenge">O que o usuário deve fazer mentalmente ou em sua IDE.</p>
+          </div>
+
+          <!-- ✅ RESOLVER MISSÃO -->
+          <div class="resolver-box" id="resolver-box" hidden>
+            <p class="resolver-titulo">🧪 Escreva sua solução abaixo:</p>
+
+            <textarea
+              id="resolver-textarea"
+              class="resolver-textarea"
+              spellcheck="false"
+              placeholder="Digite seu código aqui..."
+            ></textarea>
+
+            <!-- ✅ SAÍDA / ERRO do Python -->
+            <div class="py-console" id="py-console" hidden>
+              <div class="py-console-title">Console</div>
+              <pre class="py-console-pre" id="py-output"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="quest-footer">
+          <button class="btn-ghost" id="modal-voltar" type="button">Voltar</button>
+
+          <button class="btn-blue" id="modal-resolver" type="button">
+            <i class="fa-solid fa-pen"></i> Resolver missão
+          </button>
+
+          <button class="btn-green" id="modal-completar" type="button">
+            <i class="fa-solid fa-check"></i> Completar Missão
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./Assets/Bloqueio/site.js"></script>
+
+    <!-- ✅ Skulpt -->
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+
+    <!-- ✅ Toastify -->
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+    <script type="module" src="./Assets/js/game.js"></script>
+  </body>
+</html>

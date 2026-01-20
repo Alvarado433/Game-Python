@@ -1,0 +1,306 @@
+/* ===========================
+   VARIÁVEIS GLOBAIS
+=========================== */
+:root {
+  --cor-fundo: #020617;
+  --cor-amarelo-titulo: #facc15;
+  --cor-azul: #22d3ee;
+  --cor-texto: #e5e7eb;
+}
+
+/* ===========================
+   MAIN
+   ✅ POR PADRÃO: sem scroll (tela inicial limpa)
+=========================== */
+main {
+  height: calc(100vh - 64px);
+  background: radial-gradient(circle at top, #020617, #000);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: clamp(12px, 2.2vw, 28px);
+
+  /* ✅ Sem barra no início */
+  overflow: hidden;
+}
+
+/* ✅ Quando o jogo começar, libera scroll */
+body.jogo-ativo main {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ===========================
+   CONTAINER DO JOGO
+=========================== */
+.game-container {
+  width: 100%;
+  max-width: 1100px;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ===========================
+   ÁREA DO JOGO
+=========================== */
+.area-jogo {
+  width: 100%;
+  position: relative;
+  padding: 56px 48px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ===========================
+   MAPA
+=========================== */
+.mapa-cursos {
+  position: relative;
+  width: min(100%, 900px);
+  height: auto;
+  min-height: 520px;
+  overflow: visible;
+}
+
+/* ===========================
+   COBRINHA (SVG)
+=========================== */
+.snake-map {
+  position: absolute;
+  inset: -18px;
+  width: calc(100% + 36px);
+  height: calc(100% + 36px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+#snake-path {
+  fill: none;
+  stroke: var(--cor-azul);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 10 18;
+  animation: snakeMove 2.2s linear infinite;
+  filter: drop-shadow(0 0 6px var(--cor-azul));
+}
+
+@keyframes snakeMove {
+  to { stroke-dashoffset: -140; }
+}
+
+/* ===========================
+   TELA INICIAL
+=========================== */
+.inicio-game {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  color: var(--cor-texto);
+  padding: 20px;
+}
+
+.inicio-game .titulo-jogo {
+  color: var(--cor-amarelo-titulo);
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.inicio-game p {
+  font-size: 1.15rem;
+  max-width: 620px;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+/* ===========================
+   BOTÕES INICIAIS
+=========================== */
+.botoes-inicio {
+  margin-top: 24px;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.botoes-inicio button {
+  padding: 12px 26px;
+  font-size: 1.05rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-comecar {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #020617;
+  box-shadow: 0 6px #15803d;
+}
+
+.btn-comecar:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px #15803d;
+}
+
+.btn-sair {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #fff;
+  box-shadow: 0 6px #7f1d1d;
+}
+
+.btn-sair:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px #7f1d1d;
+}
+
+/* ===========================
+   ÁREA DOS NÍVEIS
+=========================== */
+.cursos-game {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  animation: fadeUp 0.5s ease-out;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================
+   NÓS DOS NÍVEIS
+=========================== */
+.nivel-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.nivel-node:hover {
+  transform: translate(-50%, -50%) scale(1.07);
+  filter: brightness(1.12);
+}
+
+.nivel-aura {
+  position: absolute;
+  inset: -22px;
+  border-radius: 50%;
+  background: rgba(34, 211, 238, 0.22);
+  filter: blur(26px);
+  animation: aura 3s infinite;
+  z-index: 1;
+}
+
+.nivel-icone {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at top, #1e293b, #020617);
+  color: var(--cor-azul);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.55),
+              0 0 30px rgba(34, 211, 238, 0.35);
+  z-index: 2;
+}
+
+.nivel-node.ativo .nivel-icone {
+  color: var(--cor-amarelo-titulo);
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.9),
+              0 0 46px rgba(250, 204, 21, 0.6);
+}
+
+.nivel-node.ativo {
+  animation: duolingoPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes duolingoPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50%      { transform: translate(-50%, -50%) scale(1.05); }
+}
+
+.tooltip-nivel {
+  position: absolute;
+  bottom: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.72);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #fff;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.nivel-node:hover .tooltip-nivel {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+@keyframes aura {
+  0%,100% { opacity: 0.4; }
+  50%     { opacity: 1; }
+}
+
+/* ===========================
+   ESTADOS DOS NÍVEIS
+=========================== */
+.nivel-node.trancado {
+  opacity: 0.45;
+  filter: grayscale(0.35);
+}
+
+.nivel-node.trancado .nivel-icone {
+  box-shadow: none;
+  color: rgba(229, 231, 235, 0.6);
+}
+
+.nivel-node.concluido .nivel-icone {
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
+  opacity: 0.9;
+}
+
+/* cadeado dentro do ícone */
+.nivel-icone {
+  position: relative;
+}
+
+.cadeado {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255,255,255,0.15);
+  font-size: 11px;
+  color: #e5e7eb;
+}
+

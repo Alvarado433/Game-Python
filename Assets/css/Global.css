@@ -1,0 +1,26 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --cor-fundo-header: #0b1220;
+  --cor-borda-header: #1f2937;
+
+  --cor-amarelo-titulo: #facc15;
+  --cor-texto-secundario: #9ca3af;
+
+  --cor-vermelho-reset: #ef4444;
+  --cor-vermelho-hover: #dc2626;
+}/* Reseta margens e garante altura total */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* remove barra de rolagem do body */
+  font-family: sans-serif;
+  background-color: #020617;
+  display: flex;
+  flex-direction: column; /* header + main na vertical */
+}

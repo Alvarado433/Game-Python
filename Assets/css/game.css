@@ -1,0 +1,119 @@
+#header-topo {
+  background-color: var(--cor-fundo-header);
+  border-bottom: 1px solid var(--cor-borda-header);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+}
+
+.header-logotipo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-logotipo i {
+  color: var(--cor-amarelo-titulo);
+  font-size: 22px;
+}
+
+.textos-header {
+  display: flex;
+  flex-direction: column;
+}
+
+.font-yellow {
+  color: var(--cor-amarelo-titulo);
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#header-topo p {
+  color: var(--cor-texto-secundario);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.botao-reset button {
+  background-color: transparent;
+  border: 1px solid var(--cor-vermelho-reset);
+  color: var(--cor-vermelho-reset);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.botao-reset button:hover {
+  background-color: var(--cor-vermelho-hover);
+  color: #fff;
+}
+
+/* Agrupa tudo do lado direito */
+.lado-direito {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.status-jogo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vidas i {
+  color: #ef4444;
+  font-size: 16px;
+}
+
+.pontos {
+  background-color: #1f2937;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: #facc15;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.progresso-grupo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Barra menor */
+.progresso-container {
+  width: 80px;
+}
+
+.barra-fundo {
+  width: 100%;
+  height: 10px;
+  background-color: #1f2937;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.barra-progresso {
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, #3b82f6, #22c55e);
+  transition: width 0.5s ease;
+}
+
+.texto-progresso {
+  color: #9ca3af;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
